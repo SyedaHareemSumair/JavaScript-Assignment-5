@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Marksheet</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding-top: 30px;
+           
+        }
+
+        .container{
+            background-color: #ffa5d0;
+            height: 400px;
+            width: 300px;
+            align-items: center;
+            border-radius: 20px;
+            padding-top: 30px;
+            text-align: center;
+        }
+        input {
+            margin: 5px;
+            padding: 5px;
+            width: 200px;
+            border-radius: 20px;
+            border: none;
+        }
+        button {
+            padding: 7px 15px;
+            margin-top: 10px;
+            border-radius: 20px;
+            border: none;
+            background-color: #fe68b1;
+        }
+        #output {
+            margin-top: 20px;
+            font-weight: bold;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+    <h2>Marksheet</h2>
+
+    <input type="number" id="marksSubject1" placeholder="English"><br>
+    <input type="number" id="marksSubject2" placeholder="Urdu"><br>
+    <input type="number" id="marksSubject3" placeholder="Maths"><br>
+    <button onclick="showMarksheet()">Show Marksheet</button>
+
+    <div id="output"></div>
+
+    </div>
+
+    <script>
+        function showMarksheet() {
+            // Get input values
+            let marks1 = document.getElementById("marksSubject1").value;
+            let marks2 = document.getElementById("marksSubject2").value;
+            let marks3 = document.getElementById("marksSubject3").value;
+
+            // Check if any field is empty
+            if (marks1 === "" || marks2 === "" || marks3 === "") {
+                document.getElementById("output").innerText = "Please enter marks for all subjects!";
+                return;
+            }
+
+            // Convert to numbers
+            marks1 = parseFloat(marks1);
+            marks2 = parseFloat(marks2);
+            marks3 = parseFloat(marks3);
+
+            // Calculate total and percentage
+            let totalMarks = marks1 + marks2 + marks3;
+            let percentage = (totalMarks / 300) * 100; // assuming each subject = 100 marks
+
+            // Determine grade
+            let grade = "";
+            if (percentage >= 80) grade = "A+";
+            else if (percentage >= 70) grade = "A";
+            else if (percentage >= 60) grade = "B";
+            else if (percentage >= 50) grade = "C";
+            else grade = "F";
+
+            // Show output
+            document.getElementById("output").innerText =
+                "English: " + marks1 + "\n" +
+                "Urdu: " + marks2 + "\n" +
+                "Maths: " + marks3 + "\n" +
+                "Percentage: " + percentage.toFixed(2) + "%\n" +
+                "Grade: " + grade;
+        }
+    </script>
+
+</body>
+</html>
+</body>
+</html>
